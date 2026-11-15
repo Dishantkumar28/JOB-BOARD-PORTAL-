@@ -1,0 +1,294 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    color: #172033;
+    line-height: 1.6;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+    font-size: 27px;
+}
+
+.logo span,
+.hero h1 span {
+    color: #2563eb;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #475569;
+}
+
+.nav-links a:hover {
+    color: #2563eb;
+}
+
+.nav-button,
+.search-box button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.hero {
+    text-align: center;
+    padding: 95px 20px 80px;
+    background: #eef4ff;
+}
+
+.tagline {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    margin: 15px 0;
+    line-height: 1.2;
+}
+
+.description {
+    color: #64748b;
+    max-width: 550px;
+    margin: 0 auto 30px;
+}
+
+.search-box {
+    display: flex;
+    max-width: 600px;
+    margin: auto;
+    padding: 8px;
+    background: white;
+    border-radius: 12px;
+    gap: 10px;
+    box-shadow: 0 5px 20px #0000000d;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 12px;
+    font-size: 15px;
+}
+
+.search-box button {
+    font-size: 14px;
+}
+
+.popular {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.jobs-section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2,
+.about-section h2 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.section-heading > p:last-child {
+    color: #64748b;
+}
+
+.job-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.job-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #0000000c;
+}
+
+.job-card h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.company {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.job-info {
+    color: #64748b;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.job-description {
+    margin-bottom: 18px;
+    color: #475569;
+}
+
+.apply-button {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.apply-button:hover,
+.search-box button:hover {
+    background: #1d4ed8;
+}
+
+.no-results {
+    text-align: center;
+    margin: 30px;
+    color: #64748b;
+}
+
+.about-section {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+}
+
+.about-section p {
+    color: #64748b;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: #172033;
+    color: white;
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        order: 3;
+        width: 100%;
+    }
+
+    .nav-button {
+        padding: 9px 12px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box input {
+        padding: 14px;
+    }
+
+    .job-list {
+        grid-template-columns: 1fr;
+    }
+
+    .jobs-section {
+        padding: 50px 5%;
+    }
+}
+.application-section {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.application-section h2 {
+    margin-bottom: 10px;
+}
+
+.application-section label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.application-section input,
+.application-section textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.application-section textarea {
+    resize: vertical;
+}
+
+.application-section button {
+    margin-top: 20px;
+}
+
+#applicationMessage {
+    margin-top: 15px;
+    color: #15803d;
+    font-weight: bold;
+}
+
+@media (max-width: 650px) {
+    .application-section {
+        margin: 20px 5%;
+        padding: 20px;
+    }
+}

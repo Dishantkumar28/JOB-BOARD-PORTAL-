@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Applications | JobBoard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="applications.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Job<span>Board</span></h2>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#jobs">Find Jobs</a></li>
+                <li><a href="my-applications.html">My Applications</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="jobs-section">
+        <div class="section-heading">
+            <p class="tagline">YOUR CAREER JOURNEY</p>
+            <h2>My Applications</h2>
+            <p>View the jobs you have applied for.</p>
+        </div>
+
+        <div id="applicationsList" class="job-list"></div>
+
+        <p id="emptyMessage" class="no-results" hidden>
+            You haven't applied for any jobs yet.
+            <br><br>
+            <a href="index.html#jobs">Explore Jobs</a>
+        </p>
+
+        <p id="errorMessage" class="no-results" hidden>
+            Unable to load applications. Please try again.
+        </p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 JobBoard Portal | Student Project</p>
+    </footer>
+
+</body>
+</html>

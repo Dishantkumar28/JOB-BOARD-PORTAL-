@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOB PORTAL HOME PAGE </title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Board Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Job<span>Board</span></h2>
+
+            <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#jobs">Find Jobs</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="my-applications.html">My Applications</a></li>
+    
+</ul>
+
+            <a href="#jobs" class="nav-button">Explore Jobs</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <p class="tagline">YOUR CAREER STARTS HERE</p>
+
+            <h1>Find Your <span>Dream Job</span></h1>
+
+            <p class="description">
+                Discover exciting opportunities and take the next step
+                in your professional journey.
+            </p>
+
+            <form class="search-box" id="searchForm">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Job title or skill..."
+                >
+
+                <button type="submit">Search Jobs</button>
+            </form>
+
+            <p class="popular">
+                Popular: Python, Web Development, Internship
+            </p>
+        </section>
+
+        <section class="jobs-section" id="jobs">
+            <div class="section-heading">
+                <p class="tagline">OPPORTUNITIES FOR YOU</p>
+                <h2>Latest Job Openings</h2>
+                <p>Explore opportunities that match your skills.</p>
+            </div>
+
+            <div class="job-list" id="jobList"></div>
+                <div class="application-section" id="applicationSection" hidden>
+    <h2>Apply for Job</h2>
+    <p id="selectedJob"></p>
+
+    <form id="applicationForm">
+        <label for="applicantName">Full Name</label>
+        <input type="text" id="applicantName" required>
+
+        <label for="applicantEmail">Email Address</label>
+        <input type="email" id="applicantEmail" required>
+
+        <label for="applicantPhone">Phone Number</label>
+        <input type="tel" id="applicantPhone"
+               pattern="[0-9]{10}"
+               maxlength="10"
+               required>
+
+        <label for="applicantSkills">Your Skills</label>
+        <textarea id="applicantSkills" rows="3" required></textarea>
+
+        <button type="submit" class="apply-button">
+            Submit Application
+        </button>
+
+        <p id="applicationMessage" role="status"></p>
+    </form>
+</div>
+            
+
+            <p id="noResults" class="no-results" hidden>
+                No jobs found. Try another search.
+            </p>
+        </section>
+
+        <section class="about-section" id="about">
+            <h2>About JobBoard</h2>
+            <p>
+                Our goal is to connect job seekers with opportunities
+                and make job searching easier.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 JobBoard Portal | Student Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+</body>
+</html>
