@@ -47,6 +47,10 @@ modeButtons.forEach(function (button) {
 authForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
+    if (submitButton.disabled) {
+        return;
+    }
+
     if (!isSupabaseConfigured) {
         showMessage(
             "Set up your Supabase project and add its URL and public anon key to supabase-client.js. See README.md.",
@@ -55,15 +59,22 @@ authForm.addEventListener("submit", async function (event) {
         return;
     }
 
+    const submittedMode = mode;
     submitButton.disabled = true;
-    showMessage(mode === "signup" ? "Creating your account..." : "Signing you in...", false);
+    modeButtons.forEach(function (button) {
+        button.disabled = true;
+    });
+    showMessage(
+        submittedMode === "signup" ? "Creating your account..." : "Signing you in...",
+        false
+    );
 
     try {
-        const email = document.getElementById("email").value.trim();
+        const email = document.getElementById("email").value.trim().toLowerCase();
         const password = passwordInput.value;
         let result;
 
-        if (mode === "signup") {
+        if (submittedMode === "signup") {
             result = await supabase.auth.signUp({
                 email: email,
                 password: password,
@@ -82,7 +93,8 @@ authForm.addEventListener("submit", async function (event) {
 
             if (!result.data.session) {
                 setMode("signin");
-                if (result.data.user && result.data.user.identities.length === 0) {
+                const identities = result.data.user && result.data.user.identities;
+                if (Array.isArray(identities) && identities.length === 0) {
                     showMessage(
                         "An account already exists for this email. Sign in with your password.",
                         true
@@ -104,6 +116,10 @@ authForm.addEventListener("submit", async function (event) {
             if (result.error) {
                 throw result.error;
             }
+
+            if (!result.data.session) {
+                throw new Error("Sign-in did not create an active session. Please try again.");
+            }
         }
 
         const nextPage = new URLSearchParams(window.location.search).get("next");
@@ -113,6 +129,9 @@ authForm.addEventListener("submit", async function (event) {
         showMessage(error.message || "Authentication failed. Please try again.", true);
     } finally {
         submitButton.disabled = false;
+        modeButtons.forEach(function (button) {
+            button.disabled = false;
+        });
     }
 });
 
