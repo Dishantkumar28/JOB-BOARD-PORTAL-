@@ -1,3 +1,6 @@
+import { isSupabaseConfigured, supabase } from "./supabase-client.js";
+import { setupAuthNavigation } from "./auth-ui.js";
+
 const jobs = [
     {
         title: "Frontend Developer Intern",
@@ -37,10 +40,20 @@ const jobList = document.getElementById("jobList");
 const searchInput = document.getElementById("searchInput");
 const searchForm = document.getElementById("searchForm");
 const noResults = document.getElementById("noResults");
+const applicationForm = document.getElementById("applicationForm");
+const applicationMessage = document.getElementById("applicationMessage");
+const applicationSection = document.getElementById("applicationSection");
+let selectedJob = null;
+
+setupAuthNavigation();
+
+function showApplicationMessage(message, isError) {
+    applicationMessage.textContent = message;
+    applicationMessage.classList.toggle("error-message", isError);
+}
 
 function displayJobs(jobArray) {
-    jobList.innerHTML = "";
-
+    jobList.replaceChildren();
     noResults.hidden = jobArray.length !== 0;
 
     jobArray.forEach(function (job) {
@@ -66,29 +79,50 @@ function displayJobs(jobArray) {
         skills.textContent = "Skills: " + job.skills;
 
         const applyButton = document.createElement("button");
+        applyButton.type = "button";
         applyButton.className = "apply-button";
         applyButton.textContent = "Apply Now";
+        applyButton.addEventListener("click", async function () {
+            const setupMissing = !isSupabaseConfigured;
 
-       applyButton.addEventListener("click", function () {
-    const section = document.getElementById("applicationSection");
+            if (!isSupabaseConfigured) {
+                selectedJob = job;
+            } else {
+                try {
+                    const { data, error } = await supabase.auth.getSession();
+                    if (error) {
+                        throw error;
+                    }
+                    if (!data.session) {
+                        window.location.href = "login.html";
+                        return;
+                    }
 
-    document.getElementById("selectedJob").textContent =
-        "Applying for: " + job.title + " at " + job.company;
+                    const profile = data.session.user.user_metadata || {};
+                    document.getElementById("applicantName").value = profile.full_name || "";
+                    document.getElementById("applicantEmail").value = data.session.user.email || "";
+                    document.getElementById("applicantPhone").value = profile.phone || "";
+                } catch (error) {
+                    applicationSection.hidden = false;
+                    showApplicationMessage("Unable to check sign-in status: " + error.message, true);
+                    return;
+                }
+            }
 
-    document.getElementById("applicationMessage").textContent = "";
+            selectedJob = job;
+            document.getElementById("selectedJob").textContent =
+                "Applying for: " + job.title + " at " + job.company;
+            showApplicationMessage(
+                setupMissing
+                    ? "Applications need Supabase setup. Follow the setup steps in README.md."
+                    : "",
+                setupMissing
+            );
+            applicationSection.hidden = false;
+            applicationSection.scrollIntoView({ behavior: "smooth" });
+        });
 
-    section.hidden = false;
-    section.scrollIntoView({ behavior: "smooth" });
-});
-        card.append(
-            title,
-            company,
-            info,
-            description,
-            skills,
-            applyButton
-        );
-
+        card.append(title, company, info, description, skills, applyButton);
         jobList.appendChild(card);
     });
 }
@@ -97,7 +131,6 @@ searchForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
     const query = searchInput.value.trim().toLowerCase();
-
     const filteredJobs = jobs.filter(function (job) {
         const searchableText = [
             job.title,
@@ -119,43 +152,65 @@ searchInput.addEventListener("input", function () {
     }
 });
 
-displayJobs(jobs);
-const applicationForm = document.getElementById("applicationForm");
-
-applicationForm.addEventListener("submit", function (event) {
+applicationForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    const name = document.getElementById("applicantName").value.trim();
-    const email = document.getElementById("applicantEmail").value.trim();
-    const phone = document.getElementById("applicantPhone").value.trim();
-    const skills = document.getElementById("applicantSkills").value.trim();
+    if (!isSupabaseConfigured || !supabase) {
+        showApplicationMessage("Supabase is not configured. Follow the setup steps in README.md.", true);
+        return;
+    }
+    if (!selectedJob) {
+        showApplicationMessage("Choose a job before submitting your application.", true);
+        return;
+    }
 
-    const selectedJob = document.getElementById("selectedJob").textContent;
+    const submitButton = applicationForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    showApplicationMessage("Submitting your application...", false);
 
-    const application = {
-        name: name,
-        email: email,
-        phone: phone,
-        skills: skills,
-        job: selectedJob,
-        date: new Date().toLocaleString()
-    };
+    try {
+        const { data, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) {
+            throw sessionError;
+        }
+        if (!data.session) {
+            window.location.href = "login.html";
+            return;
+        }
 
-    let applications = JSON.parse(
-        localStorage.getItem("jobApplications") || "[]"
-    );
+        const { error } = await supabase.from("applications").insert({
+            user_id: data.session.user.id,
+            job: selectedJob.title + " at " + selectedJob.company,
+            name: document.getElementById("applicantName").value.trim(),
+            email: document.getElementById("applicantEmail").value.trim(),
+            phone: document.getElementById("applicantPhone").value.trim(),
+            skills: document.getElementById("applicantSkills").value.trim()
+        });
 
-    applications.push(application);
+        if (error) {
+            throw error;
+        }
 
-    localStorage.setItem(
-        "jobApplications",
-        JSON.stringify(applications)
-    );
+        showApplicationMessage("Application submitted successfully!", false);
+        applicationForm.reset();
+        const profile = data.session.user.user_metadata || {};
+        document.getElementById("applicantName").value = profile.full_name || "";
+        document.getElementById("applicantEmail").value = data.session.user.email || "";
+        document.getElementById("applicantPhone").value = profile.phone || "";
 
-    document.getElementById("applicationMessage").textContent =
-        "Application submitted successfully!";
-
-    applicationForm.reset();
-
-    console.log("Saved applications:", applications);
+        window.setTimeout(function () {
+            applicationSection.hidden = true;
+        }, 1200);
+    } catch (error) {
+        showApplicationMessage("Could not submit application: " + error.message, true);
+    } finally {
+        submitButton.disabled = false;
+    }
 });
+
+document.getElementById("closeApplication").addEventListener("click", function () {
+    applicationSection.hidden = true;
+    showApplicationMessage("", false);
+});
+
+displayJobs(jobs);

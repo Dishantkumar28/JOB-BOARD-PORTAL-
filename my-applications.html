@@ -7,7 +7,7 @@
     <title>My Applications | JobBoard</title>
 
     <link rel="stylesheet" href="style.css">
-    <script src="applications.js" defer></script>
+    <script type="module" src="application.js"></script>
 </head>
 
 <body>
@@ -21,7 +21,11 @@
                 <li><a href="index.html#jobs">Find Jobs</a></li>
                 <li><a href="my-applications.html">My Applications</a></li>
             </ul>
+            <div class="nav-actions" id="authActions">
+                <a href="login.html" class="login-link">Sign in</a>
+            </div>
         </nav>
+        <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
     </header>
 
     <main class="jobs-section">
@@ -39,7 +43,7 @@
             <a href="index.html#jobs">Explore Jobs</a>
         </p>
 
-        <p id="errorMessage" class="no-results" hidden>
+        <p id="errorMessage" class="no-results" role="alert" hidden>
             Unable to load applications. Please try again.
         </p>
     </main>
