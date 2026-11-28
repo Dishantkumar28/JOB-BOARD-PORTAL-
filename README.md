@@ -1,13 +1,15 @@
 # JobBoard Portal setup
 
-The site is static, so password sign-in and saved applications use Supabase. The browser only uses the public anon key; database row-level security ensures each account can access only its own applications.
+The site is static, so password sign-in and saved applications use Supabase. The browser only uses the public anon/publishable key; database row-level security ensures each account can access only its own applications.
+
+This deployment is connected to the Supabase project configured in `supabase-client.js`, and its `public.applications` table is set up. The steps below are for recreating the backend or connecting a different Supabase project.
 
 ## 1. Create the Supabase project
 
 1. Sign in at [supabase.com](https://supabase.com) and create a project.
 2. In the project dashboard, open **SQL Editor**, create a query, paste all of `supabase-setup.sql`, and run it. This creates the applications table and its access policies.
 3. Open **Project Settings → API** (or **Connect**) and copy the **Project URL** and the **anon/public** key. Never use or publish a `service_role` or secret key.
-4. Open `supabase-client.js` and replace `YOUR_SUPABASE_PROJECT_URL` and `YOUR_SUPABASE_ANON_KEY` with those two values.
+4. Open `supabase-client.js` and set `SUPABASE_URL` and `SUPABASE_ANON_KEY` to those values.
 
 The anon key is designed to be visible in a website. The row-level security policies in the SQL file are essential; do not disable them.
 
